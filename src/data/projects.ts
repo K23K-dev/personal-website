@@ -12,16 +12,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "eventscout",
-    title: "EventScout",
-    shortDescription: "Agentic RAG search over 6,000+ Georgia Tech and Atlanta events.",
+    id: "nano-moe",
+    title: "NanoMoE",
+    shortDescription: "44M-parameter sparse Mixture-of-Experts Transformer trained from scratch.",
     description:
-      "Agentic RAG search over 6,000+ Georgia Tech and Atlanta events. A LangGraph agent parses each query and searches Pinecone, while a GitHub Actions cron job scrapes 30 event feeds.",
-    tags: ["FastAPI", "LangGraph", "Pinecone", "GitHub Actions", "Supabase", "React"],
-    github: "https://github.com/K23K-dev/eventscout",
-    demo: "https://eventscout-henna.vercel.app",
+      "44M-parameter sparse Mixture-of-Experts Transformer trained from scratch on 185K Medium articles, reaching a perplexity of 59. Uses noisy top-2 routing across 8 experts.",
+    tags: ["PyTorch", "Deep Learning", "Transformers"],
+    github: "https://github.com/K23K-dev/nano-moe",
     year: "2026",
-    link: "/projects#eventscout",
+    link: "/projects#nano-moe",
   },
   {
     id: "corecode",
@@ -35,31 +34,22 @@ export const projects: Project[] = [
     link: "/projects#corecode",
   },
   {
-    id: "finsight",
-    title: "FinSight",
-    shortDescription: "Personal finance platform tracking net worth, budgets, and cash flow.",
+    id: "eventscout",
+    title: "EventScout",
+    shortDescription: "Agentic RAG search over 6,000+ Georgia Tech and Atlanta events.",
     description:
-      "Personal finance app that tracks net worth, budgets, and cash flow across linked accounts. An event-driven AWS pipeline (EventBridge, Lambda, SQS, Bedrock) syncs and auto-categorizes transactions.",
-    tags: ["React", "Google Cloud", "AWS", "Express", "MongoDB"],
-    github: "https://github.com/K23K-dev/finsight",
-    year: "2025",
-    link: "/projects#finsight",
+      "Agentic RAG search over 6,000+ Georgia Tech and Atlanta events. A LangGraph agent parses each query and searches Pinecone, while a GitHub Actions cron job scrapes 20+ event feeds.",
+    tags: ["FastAPI", "LangGraph", "Pinecone", "GitHub Actions", "Supabase", "React"],
+    github: "https://github.com/K23K-dev/eventscout",
+    demo: "https://eventscout-henna.vercel.app",
+    year: "2026",
+    link: "/projects#eventscout",
   },
 ];
 
 export const featuredProjects = projects;
 
 export const moreProjects: Project[] = [
-  {
-    id: "nano-moe",
-    title: "NanoMoE",
-    shortDescription: "44M-parameter sparse Mixture-of-Experts Transformer trained from scratch.",
-    description:
-      "44M-parameter sparse Mixture-of-Experts Transformer trained from scratch on 185K Medium articles, reaching a perplexity of 59. Uses noisy top-2 routing across 8 experts.",
-    tags: ["PyTorch", "Deep Learning", "Transformers"],
-    github: "https://github.com/K23K-dev/nano-moe",
-    year: "2026",
-  },
   {
     id: "vlm",
     title: "VLM Safety Fine-Tuning",
@@ -79,5 +69,15 @@ export const moreProjects: Project[] = [
     tags: ["React", "TypeScript", "Vite"],
     github: "https://github.com/K23K-dev/scheduling-algo",
     year: "2026",
+  },
+  {
+    id: "finsight",
+    title: "FinSight",
+    shortDescription: "Personal finance platform tracking net worth, budgets, and cash flow.",
+    description:
+      "Personal finance app that tracks net worth, budgets, and cash flow across linked accounts. An event-driven AWS pipeline (EventBridge, Lambda, SQS, Bedrock) syncs and auto-categorizes transactions.",
+    tags: ["React", "Google Cloud", "AWS", "Express", "MongoDB"],
+    github: "https://github.com/K23K-dev/finsight",
+    year: "2025",
   },
 ];

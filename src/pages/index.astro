@@ -22,7 +22,7 @@ import { featuredProjects } from '../data/projects';
           <p class="hero-description">
             I'm into robot learning, distributed systems, and building
             software that solves real problems. Currently researching
-            world models for humanoid manipulation at the LIDAR Lab.
+            humanoid manipulation at Georgia Tech's Autonomous Robotics Lab.
           </p>
           
           <div class="hero-actions">
@@ -52,48 +52,57 @@ import { featuredProjects } from '../data/projects';
       <div class="container">
         <SectionHeader title="About" />
         
-        <div class="about-grid">
-          <div class="about-content">
-            <p class="lead">
-              I'm a Computer Science student at Georgia Tech graduating in December 2027,
-              with threads in <strong>Systems & Architecture</strong> and <strong>Intelligence</strong>.
-            </p>
-            <p>
-              Currently doing robot learning research at the LIDAR Lab, training world models
-              and RL controllers for humanoid manipulation. At Bits of Good, I'm building
-              paratransit software with live rider–driver location sharing and messaging.
-            </p>
-            <p>
-              Previously interned at Mindray in Shenzhen, working on an internal verification
-              platform for medical devices. Also interested in finance and fintech on the side.
-            </p>
+        <div class="about-content">
+          <p class="lead">
+            I'm a Computer Science student at Georgia Tech graduating in December 2027,
+            with threads in <strong>Systems & Architecture</strong> and <strong>Intelligence</strong>.
+          </p>
+          <p>
+            Since May 2026, I've been an undergraduate researcher at Georgia Tech's <a href="https://lab-idar.gatech.edu/" target="_blank" rel="noopener">Autonomous Robotics Lab</a>,
+            working on humanoid robots that carry out wet-lab tasks. Before moving on, the robot has
+            to know whether a step actually worked, so I taught a vision-language model to judge that
+            from live video, even when a failure looks almost identical to a success. I also built a
+            simulation benchmark that pinpoints how a pick-and-place went wrong, and trained a
+            reinforcement learning controller that refines the robot's wrist and finger movements
+            so more tasks succeed.
+          </p>
+          <p>
+            I'm also a software engineer at <a href="https://bitsofgood.org/" target="_blank" rel="noopener">Bits of Good</a>,
+            where Georgia Tech students build free software for nonprofits. I've worked on the
+            infrastructure behind our projects: I automated our deployments to Azure with GitHub
+            Actions, made the email SDK that seven of our apps use start up much faster, and reduced
+            the database work for our analytics by writing page views, clicks, and form inputs
+            straight to PostgreSQL.
+          </p>
+          <p>
+            In summer 2025, I interned at <a href="https://www.mindray.com/en" target="_blank" rel="noopener">Mindray</a>,
+            a medical device company in Shenzhen, working on software for its patient monitors. I
+            built an adapter that maps bedside monitor readings into electronic patient charts, sped
+            up a diagnostic tool that replays monitor sessions, and automated the firmware
+            compatibility checks done before monitor upgrades.
+          </p>
+          <p>
+            On the side, I'm also interested in fintech and computational medicine. Outside of school
+            and work, I play games and watch anime; my favorites are on the <a href="/vibes">Vibes</a> page.
+          </p>
 
-            <div class="skills">
-              <h3>Tech Stack</h3>
-              <div class="skill-tags">
-                <span>Python</span>
-                <span>Java</span>
-                <span>C++</span>
-                <span>TypeScript</span>
-                <span>Go</span>
-                <span>PyTorch</span>
-                <span>React</span>
-                <span>Next.js</span>
-                <span>FastAPI</span>
-                <span>PostgreSQL</span>
-                <span>MongoDB</span>
-                <span>Docker</span>
-                <span>AWS</span>
-              </div>
+          <div class="skills">
+            <h3>Tech Stack</h3>
+            <div class="skill-tags">
+              <span>Python</span>
+              <span>Java</span>
+              <span>C++</span>
+              <span>TypeScript</span>
+              <span>Go</span>
+              <span>PyTorch</span>
+              <span>React</span>
+              <span>Next.js</span>
+              <span>FastAPI</span>
+              <span>PostgreSQL</span>
+              <span>MongoDB</span>
+              <span>Docker</span>
+              <span>AWS</span>
             </div>
-          </div>
-
-          <div class="about-image">
-            <img 
-              src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80" 
-              alt="Fushimi Inari shrine in Kyoto, Japan" 
-            />
-            <span class="image-caption">Fushimi Inari, Kyoto</span>
           </div>
         </div>
       </div>
@@ -193,11 +202,8 @@ import { featuredProjects } from '../data/projects';
   }
 
   /* About */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 400px;
-    gap: 60px;
-    align-items: center;
+  .about-content {
+    max-width: 720px;
   }
 
   .about-content .lead {
@@ -216,6 +222,17 @@ import { featuredProjects } from '../data/projects';
   .about-content strong {
     color: var(--accent-primary);
     font-weight: 600;
+  }
+
+  .about-content a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-primary);
+    text-underline-offset: 3px;
+  }
+
+  .about-content a:hover {
+    color: var(--accent-primary);
   }
 
   .skills {
@@ -247,30 +264,6 @@ import { featuredProjects } from '../data/projects';
     color: var(--text-secondary);
   }
 
-  .about-image {
-    position: relative;
-  }
-
-  .about-image img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
-  }
-
-  .image-caption {
-    position: absolute;
-    bottom: 16px;
-    left: 16px;
-    font-size: 0.75rem;
-    color: white;
-    background: rgba(0, 0, 0, 0.6);
-    padding: 6px 12px;
-    border-radius: 100px;
-    backdrop-filter: blur(4px);
-  }
-
   /* Projects */
   .projects-grid {
     display: grid;
@@ -284,11 +277,6 @@ import { featuredProjects } from '../data/projects';
     }
     .hero-visual {
       display: none;
-    }
-
-    .about-grid {
-      grid-template-columns: 1fr;
-      gap: 40px;
     }
 
     .projects-grid {
