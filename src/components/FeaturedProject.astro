@@ -65,11 +65,14 @@ const { id, title, description, tags, year, github, demo } = Astro.props;
 
   .project-links {
     display: flex;
-    gap: 12px;
+    gap: 4px;
   }
 
   .icon-link {
-    color: var(--text-muted);
+    display: inline-flex;
+    padding: 6px;
+    border-radius: 50%;
+    color: var(--text-secondary);
   }
 
   .project-title {
@@ -98,6 +101,6 @@ const { id, title, description, tags, year, github, demo } = Astro.props;
     background: var(--bg-secondary);
     border-radius: 100px;
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
 </style>
