@@ -1,14 +1,14 @@
 ---
+import { Icon } from 'astro-icon/components';
+import SteamLogo from '../icons/steam.svg';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import MediaCard from '../components/MediaCard.astro';
 import { favoritePlaces, savedPlacesUrl } from '../data/places';
-import { games, steamProfileUrl } from '../data/games';
+import { steamProfileUrl } from '../data/games';
 import { animeList, animeListUrl } from '../data/anime';
-
-const mostPlayed = [...games].sort((a, b) => b.hours - a.hours);
 ---
 
 <Layout title="Vibes | Kevin">
@@ -17,23 +17,15 @@ const mostPlayed = [...games].sort((a, b) => b.hours - a.hours);
   <main>
     <section class="hero">
       <div class="container">
-        <h1 class="page-title">Vibes</h1>
-        <p class="page-subtitle">
-          Games I play, anime I watch, and things I'm into.
-        </p>
-      </div>
-    </section>
-
-    <!-- Steam Games -->
-    <section class="steam-section">
-      <div class="container">
-        <SectionHeader title="Games" subtitle="Most played games" link={steamProfileUrl} linkText="Steam profile" />
-
-        <div class="shelf">
-          {mostPlayed.map((game) => (
-            <MediaCard title={game.name} meta={`${game.hours}h played`} image={game.image} link={game.link} />
-          ))}
+        <div class="title-row">
+          <h1 class="page-title">Vibes</h1>
+          <a class="steam-link" href={steamProfileUrl} target="_blank" rel="noopener">
+            <SteamLogo width={20} height={20} aria-hidden="true" />
+            Find me on Steam
+            <Icon name="lucide:arrow-up-right" size={15} aria-hidden="true" />
+          </a>
         </div>
+        <p class="page-subtitle">Anime I watch and places I like.</p>
       </div>
     </section>
 
@@ -72,9 +64,33 @@ const mostPlayed = [...games].sort((a, b) => b.hours - a.hours);
     padding: 140px 0 60px;
   }
 
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
   .page-title {
     font-size: clamp(2.5rem, 5vw, 3.5rem);
-    margin-bottom: 16px;
+  }
+
+  .steam-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 0 5px;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    color: #bcaec2;
+  }
+
+  .steam-link svg,
+  .steam-link:hover,
+  .steam-link:focus-visible {
+    color: #f9a0c9;
   }
 
   .page-subtitle {
@@ -102,6 +118,13 @@ const mostPlayed = [...games].sort((a, b) => b.hours - a.hours);
   @media (max-width: 768px) {
     .places-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 540px) {
+    .steam-link {
+      gap: 5px;
+      font-size: 0.8125rem;
     }
   }
 </style>
