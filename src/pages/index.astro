@@ -52,53 +52,73 @@ import { featuredProjects } from '../data/projects';
       <div class="container">
         <SectionHeader title="About" />
         
-        <div class="about-content">
-          <p class="lead">
-            I'm a Computer Science student at Georgia Tech graduating in December 2027,
-            with threads in <strong>Systems & Architecture</strong> and <strong>Intelligence</strong>.
-          </p>
-          <p>
-            Since May 2026, I've been an undergraduate researcher at Georgia Tech's <a href="https://lab-idar.gatech.edu/" target="_blank" rel="noopener">Autonomous Robotics Lab</a>,
-            working on humanoid robots that carry out wet-lab tasks. Before moving on, the robot has
-            to know whether a step actually worked, so I taught a vision-language model to judge that
-            from live video, even when a failure looks almost identical to a success. I also built a
-            simulation benchmark that pinpoints how a pick-and-place went wrong, and trained a
-            reinforcement learning controller that refines the robot's wrist and finger movements
-            so more tasks succeed.
-          </p>
-          <p>
-            I'm also a software engineer at <a href="https://bitsofgood.org/" target="_blank" rel="noopener">Bits of Good</a>,
-            where Georgia Tech students build free software for nonprofits. I've worked on the
-            infrastructure behind our projects: I automated our deployments to Azure with GitHub
-            Actions, made the email SDK that seven of our apps use start up much faster, and reduced
-            the database work for our analytics by writing page views, clicks, and form inputs
-            straight to PostgreSQL.
-          </p>
-          <p>
-            In summer 2025, I interned at <a href="https://www.mindray.com/en" target="_blank" rel="noopener">Mindray</a>,
-            a medical device company in Shenzhen, working on software for its patient monitors. I
-            built an adapter that maps bedside monitor readings into electronic patient charts, sped
-            up a diagnostic tool that replays monitor sessions, and automated the firmware
-            compatibility checks done before monitor upgrades.
-          </p>
-          <p>
-            On the side, I'm also interested in fintech and computational medicine. Outside of school
-            and work, I play games and watch anime; my favorites are on the <a href="/vibes">Vibes</a> page.
-          </p>
+        <div class="about-grid">
+          <div class="about-content">
+            <p class="lead">
+              I'm a Computer Science student at Georgia Tech graduating in December 2027,
+              with threads in <strong>Systems & Architecture</strong> and <strong>Intelligence</strong>.
+            </p>
+            <p>
+              Since May 2026, I've been an undergraduate researcher at Georgia Tech's <a href="https://lab-idar.gatech.edu/" target="_blank" rel="noopener">Autonomous Robotics Lab</a>,
+              working on humanoid robots that carry out wet-lab tasks. Before moving on, the robot has
+              to know whether a step actually worked, so I taught a vision-language model to judge that
+              from live video, even when a failure looks almost identical to a success. I also built a
+              simulation benchmark that pinpoints how a pick-and-place went wrong, and trained a
+              reinforcement learning controller that refines the robot's wrist and finger movements
+              so more tasks succeed.
+            </p>
+            <p>
+              I'm also a software engineer at <a href="https://bitsofgood.org/" target="_blank" rel="noopener">Bits of Good</a>,
+              where Georgia Tech students build free software for nonprofits. I've worked on the
+              infrastructure behind our projects: I automated our deployments to Azure with GitHub
+              Actions, made the email SDK that seven of our apps use start up much faster, and reduced
+              the database work for our analytics by writing page views, clicks, and form inputs
+              straight to PostgreSQL.
+            </p>
+            <p>
+              In summer 2025, I interned at <a href="https://www.mindray.com/en" target="_blank" rel="noopener">Mindray</a>,
+              a medical device company in Shenzhen, working on software for its patient monitors. I
+              built an adapter that maps bedside monitor readings into electronic patient charts, sped
+              up a diagnostic tool that replays monitor sessions, and automated the firmware
+              compatibility checks done before monitor upgrades.
+            </p>
+            <p>
+              On the side, I'm also interested in fintech and computational medicine. Outside of school
+              and work, I play games and watch anime; my favorites are on the <a href="/vibes">Vibes</a> page.
+            </p>
+          </div>
 
-          <div class="skills">
-            <h3>Tech Stack</h3>
-            <div class="skill-tags">
-              <span>Python</span>
-              <span>Java</span>
-              <span>C++</span>
-              <span>TypeScript</span>
-              <span>Go</span>
-              <span>PyTorch</span>
-              <span>React</span>
-              <span>PostgreSQL</span>
-              <span>Docker</span>
-              <span>AWS</span>
+          <div class="about-sidebar">
+            <figure class="about-photo">
+              <img
+                src="/kuka-manipulation.webp"
+                alt="A KUKA robot arm reaching for fruit beside sorting baskets"
+                width="2000"
+                height="1000"
+                loading="lazy"
+              />
+              <figcaption>
+                A KUKA arm sorting fruit
+                <a href="https://lab-idar.gatech.edu/" target="_blank" rel="noopener">
+                  Georgia Tech LIDAR Lab <span aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
+            </figure>
+
+            <div class="skills">
+              <h3>Tech Stack</h3>
+              <div class="skill-tags">
+                <span>Python</span>
+                <span>Java</span>
+                <span>C++</span>
+                <span>TypeScript</span>
+                <span>Go</span>
+                <span>PyTorch</span>
+                <span>React</span>
+                <span>PostgreSQL</span>
+                <span>Docker</span>
+                <span>AWS</span>
+              </div>
             </div>
           </div>
         </div>
@@ -199,8 +219,39 @@ import { featuredProjects } from '../data/projects';
   }
 
   /* About */
-  .about-content {
-    max-width: 720px;
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(34%, 390px);
+    gap: 48px;
+  }
+
+  .about-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.32;
+    object-fit: cover;
+    object-position: 5% center;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+  }
+
+  .about-photo figcaption {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .about-photo a {
+    display: block;
+    width: fit-content;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  .about-photo a:hover,
+  .about-photo a span {
+    color: var(--accent-primary);
   }
 
   .about-content .lead {
@@ -278,6 +329,36 @@ import { featuredProjects } from '../data/projects';
 
     .projects-grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 960px) {
+    .about .container {
+      max-width: 768px;
+    }
+
+    .about-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .about-content,
+    .about-sidebar {
+      display: contents;
+    }
+
+    .about-content .lead {
+      order: -2;
+    }
+
+    .about-photo {
+      order: -1;
+      margin-bottom: 24px;
+    }
+
+    .about-photo img {
+      aspect-ratio: 3 / 2;
     }
   }
 
