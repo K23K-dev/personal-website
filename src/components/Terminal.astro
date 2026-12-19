@@ -24,7 +24,7 @@ const { title = "~/terminal" } = Astro.props;
   .terminal {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 0.75rem;
     overflow: hidden;
     font-family: 'SF Mono', 'Fira Code', monospace;
   }
@@ -32,13 +32,13 @@ const { title = "~/terminal" } = Astro.props;
   .terminal-header {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
     background: var(--bg-card);
     border-bottom: 1px solid var(--border-color);
   }
 
-  .terminal-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .terminal-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; }
   .terminal-dot.red { background: #ff5f57; }
   .terminal-dot.yellow { background: #febc2e; }
   .terminal-dot.green { background: #28c840; }
@@ -50,7 +50,7 @@ const { title = "~/terminal" } = Astro.props;
   }
 
   .terminal-body {
-    padding: 20px;
+    padding: 1.25rem;
     font-size: 0.875rem;
     line-height: 1.8;
   }

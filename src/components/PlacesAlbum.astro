@@ -9,7 +9,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     <h2 id="places-title">Places</h2>
     <a href={savedPlacesUrl} target="_blank" rel="noopener">
       All saved places
-      <Icon name="lucide:arrow-up-right" size={15} aria-hidden="true" />
+      <Icon name="lucide:arrow-up-right" size="0.9375rem" aria-hidden="true" />
     </a>
   </header>
 
@@ -36,7 +36,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
           <span>{place.location}</span>
         </span>
         <span class="short">{place.shortName}</span>
-        <Icon name="lucide:arrow-left" size={19} aria-hidden="true" />
+        <Icon name="lucide:arrow-left" size="1.1875rem" aria-hidden="true" />
       </button>
     ))}
   </div>
@@ -68,22 +68,22 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 0.5rem;
   }
 
   h2 {
-    font-size: 37px;
+    font-size: 2.3125rem;
     line-height: 1.1;
   }
 
   header a {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 14px;
+    gap: 0.4375rem;
+    font-size: 0.875rem;
     color: var(--sub);
     line-height: 1.2;
-    padding: 8px 0 5px;
+    padding: 0.5rem 0 0.3125rem;
   }
 
   header a svg,
@@ -95,12 +95,12 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     --rose: #f9a0c9;
     --sub: #bcaec2;
     --line: #362b3a;
-    padding-block: 60px;
-    scroll-margin-top: 44px;
+    padding-block: clamp(2.125rem, 4vw, 3.125rem) 0;
+    scroll-margin-top: 2.75rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 31%;
     grid-template-rows: auto 1fr;
-    gap: 17px clamp(30px, 4vw, 52px);
+    gap: 1.0625rem clamp(1.875rem, 4vw, 3.25rem);
   }
 
   .album header {
@@ -111,7 +111,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     grid-row: 1 / 3;
     grid-column: 1;
     position: relative;
-    min-height: clamp(378px, 35vw, 440px);
+    min-height: clamp(23.625rem, 35vw, 27.5rem);
   }
 
   .choices {
@@ -122,7 +122,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
   .choices button {
     display: flex;
     align-items: center;
-    gap: clamp(13px, 1.5vw, 20px);
+    gap: clamp(0.8125rem, 1.5vw, 1.25rem);
     font: inherit;
     color: inherit;
     appearance: none;
@@ -131,7 +131,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     border-top: 1px solid var(--line);
     text-align: left;
     cursor: pointer;
-    padding: 12px 0;
+    padding: 0.75rem 0;
   }
 
   .choices button:last-child {
@@ -142,7 +142,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     width: 26%;
     aspect-ratio: 1.5;
     object-fit: cover;
-    border-radius: 7px;
+    border-radius: 0.4375rem;
     background: #241c2d;
   }
 
@@ -169,28 +169,28 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
   .meta {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.25rem;
     line-height: 1.35;
   }
 
   .meta b {
-    font-size: clamp(16px, 1.41vw, 19px);
+    font-size: clamp(1rem, 1.41vw, 1.1875rem);
     font-weight: 500;
   }
 
   .meta span {
     color: var(--sub);
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .short {
     display: none;
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 62.5em) {
     .album {
       grid-template-columns: minmax(0, 1fr) 33%;
-      column-gap: 26px;
+      column-gap: 1.625rem;
     }
 
     .choices svg {
@@ -198,20 +198,20 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     }
 
     .meta span {
-      font-size: 13px;
+      font-size: 0.8125rem;
     }
   }
 
-  @media (max-width: 810px) {
+  @media (max-width: 50.625em) {
     h2 {
-      font-size: 33px;
+      font-size: 2.0625rem;
     }
 
     .album {
-      max-width: 720px;
+      max-width: 45rem;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 1.125rem;
     }
 
     .photo {
@@ -222,7 +222,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     .choices {
       grid-auto-flow: column;
       grid-auto-columns: minmax(0, 1fr);
-      gap: 14px;
+      gap: 0.875rem;
     }
 
     .choices button,
@@ -230,7 +230,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
       flex-direction: column;
       align-items: flex-start;
       border: none;
-      gap: 10px;
+      gap: 0.625rem;
       padding: 0;
     }
 
@@ -240,7 +240,7 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     }
 
     .meta b {
-      font-size: 14px;
+      font-size: 0.875rem;
     }
 
     .meta span {
@@ -248,14 +248,14 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     }
   }
 
-  @media (max-width: 540px) {
+  @media (max-width: 33.75em) {
     h2 {
-      font-size: 30px;
+      font-size: 1.875rem;
     }
 
     header a {
-      font-size: 13px;
-      gap: 5px;
+      font-size: 0.8125rem;
+      gap: 0.3125rem;
     }
 
     .photo {
@@ -263,21 +263,21 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
     }
 
     .album {
-      padding-inline: 19px;
-      gap: 16px;
+      padding-inline: 1.1875rem;
+      gap: 1rem;
     }
 
     .choices {
-      gap: 11px;
+      gap: 0.6875rem;
     }
 
     .choices button {
-      gap: 7px;
+      gap: 0.4375rem;
     }
 
     .choices img {
       aspect-ratio: 1.27;
-      border-radius: 5px;
+      border-radius: 0.3125rem;
     }
 
     .meta {
@@ -286,15 +286,26 @@ import { favoritePlaces, savedPlacesUrl } from '../data/places';
 
     .short {
       display: block;
-      font-size: 12px;
+      font-size: 0.75rem;
       line-height: 1.4;
       align-self: center;
     }
   }
 
-  @media (max-width: 370px) {
+  @media (max-width: 23.125em) {
     .choices {
-      gap: 9px;
+      gap: 0.5625rem;
+    }
+  }
+
+  @media (width < 20em) {
+    .photo {
+      min-height: 16rem;
+    }
+
+    .choices {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

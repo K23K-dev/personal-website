@@ -1,46 +1,44 @@
 ---
-import { Icon } from 'astro-icon/components';
-import SteamLogo from '../icons/steam.svg';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 import MediaCard from '../components/MediaCard.astro';
 import PlacesAlbum from '../components/PlacesAlbum.astro';
+import SteamLogo from '../icons/steam.svg';
+import BilibiliLogo from '../icons/bilibili.svg';
 import { steamProfileUrl } from '../data/games';
-import { animeList, animeListUrl } from '../data/anime';
+import { animeListUrl } from '../data/anime';
 ---
 
 <Layout title="Vibes | Kevin">
   <Nav />
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="title-row">
-          <h1 class="page-title">Vibes</h1>
-          <a class="steam-link" href={steamProfileUrl} target="_blank" rel="noopener">
-            <SteamLogo width={20} height={20} aria-hidden="true" />
-            Find me on Steam
-            <Icon name="lucide:arrow-up-right" size={15} aria-hidden="true" />
-          </a>
-        </div>
-        <p class="page-subtitle">Anime I watch and places I like.</p>
-      </div>
-    </section>
+    <div class="interests container">
+      <h1>Vibes</h1>
 
-    <!-- Anime List -->
-    <section class="anime-section">
-      <div class="container">
-        <SectionHeader title="Anime" subtitle="All-time favorites" link={animeListUrl} linkText="Full list on Bilibili" />
+      <div class="scenes">
+        <!-- Games -->
+        <MediaCard
+          title="Games"
+          link={steamProfileUrl}
+          image="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/ss_1e6f5540866a5564d65df915c22fe1e57e336a6f.1920x1080.jpg?t=1762888662"
+        >
+          <SteamLogo width="1.125rem" height="1.125rem" aria-hidden="true" />
+          Find me on Steam
+        </MediaCard>
 
-        <div class="shelf">
-          {animeList.map((anime) => (
-            <MediaCard title={anime.title} image={anime.image} link={anime.link} />
-          ))}
-        </div>
+        <!-- Anime -->
+        <MediaCard
+          title="Anime"
+          link={animeListUrl}
+          image="https://www.kimiuso.jp/assets/img/story/episode/photo/03/photo3.jpg"
+        >
+          <BilibiliLogo width="1.125rem" height="1.125rem" aria-hidden="true" />
+          My list on Bilibili
+        </MediaCard>
       </div>
-    </section>
+    </div>
 
     <!-- Places -->
     <PlacesAlbum />
@@ -50,59 +48,48 @@ import { animeList, animeListUrl } from '../data/anime';
 </Layout>
 
 <style>
-  .hero {
-    padding: 140px 0 60px;
+  .interests {
+    padding-top: 7.6875rem;
   }
 
-  .title-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 16px;
+  h1 {
+    font-size: clamp(2.625rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: clamp(1.375rem, 2.4vw, 1.875rem);
   }
 
-  .page-title {
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-  }
-
-  .steam-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 44px;
-    padding: 8px 0 5px;
-    font-size: 0.875rem;
-    line-height: 1.2;
-    color: #bcaec2;
-  }
-
-  .steam-link svg,
-  .steam-link:hover,
-  .steam-link:focus-visible {
-    color: #f9a0c9;
-  }
-
-  .page-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-secondary);
-    max-width: 500px;
-  }
-
-  section {
-    padding: 60px 0;
-  }
-
-  .shelf {
+  .scenes {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 28px 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.125rem, 2.1vw, 1.625rem);
   }
 
-  @media (max-width: 540px) {
-    .steam-link {
-      gap: 5px;
-      font-size: 0.8125rem;
+  main + :global(.footer) {
+    margin-top: clamp(4.375rem, 8vw, 6.875rem);
+  }
+
+  @media (max-width: 50.625em) {
+    .interests {
+      max-width: 45rem;
+      padding-top: 6.375rem;
+    }
+  }
+
+  @media (max-width: 38.75em) {
+    .scenes {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+
+  @media (max-width: 33.75em) {
+    .interests {
+      padding-inline: 1.1875rem;
+      padding-top: 5.9375rem;
+    }
+
+    h1 {
+      margin-bottom: 1.1875rem;
     }
   }
 </style>

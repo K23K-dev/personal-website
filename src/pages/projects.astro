@@ -65,7 +65,7 @@ import { featuredProjects, moreProjects } from '../data/projects';
 
 <style>
   .hero {
-    padding: clamp(112px, 11vw, 140px) 0 0;
+    padding: clamp(7rem, 11vw, 8.75rem) 0 0;
   }
 
   .page-title {
@@ -77,11 +77,11 @@ import { featuredProjects, moreProjects } from '../data/projects';
   }
 
   section {
-    padding: 60px 0;
+    padding: 3.75rem 0;
   }
 
   .featured-projects {
-    padding-top: clamp(36px, 4vw, 52px);
+    padding-top: clamp(2.25rem, 4vw, 3.25rem);
   }
 
   .section-label {
@@ -91,16 +91,16 @@ import { featuredProjects, moreProjects } from '../data/projects';
     text-transform: uppercase;
     letter-spacing: 0.2em;
     color: var(--accent-primary);
-    margin-bottom: 32px;
+    margin-bottom: 2rem;
   }
 
   .featured-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    gap: 1.5rem;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 48em) {
     .featured-grid {
       grid-template-columns: 1fr;
     }

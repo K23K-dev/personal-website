@@ -20,7 +20,7 @@ const { title, description, tags, link, index } = Astro.props;
     {tags.map(tag => <span class="tag">{tag}</span>)}
   </div>
   <div class="project-arrow">
-    <Icon name="lucide:arrow-up-right" size={24} />
+    <Icon name="lucide:arrow-up-right" size="1.5rem" />
   </div>
 </a>
 
@@ -30,49 +30,49 @@ const { title, description, tags, link, index } = Astro.props;
     display: block;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 32px;
+    border-radius: 1rem;
+    padding: 2rem;
   }
 
   .project-number {
     font-family: monospace;
     font-size: 0.75rem;
     color: var(--text-muted);
-    margin-bottom: 16px;
+    margin-bottom: 1rem;
   }
 
   .project-title {
     font-family: var(--font-sans);
     font-size: 1.25rem;
     font-weight: 600;
-    margin-bottom: 12px;
+    margin-bottom: 0.75rem;
   }
 
   .project-description {
     font-size: 0.9375rem;
     color: var(--text-secondary);
-    margin-bottom: 20px;
+    margin-bottom: 1.25rem;
     line-height: 1.6;
   }
 
   .project-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 0.5rem;
   }
 
   .tag {
-    padding: 4px 12px;
+    padding: 0.25rem 0.75rem;
     background: var(--bg-secondary);
-    border-radius: 100px;
+    border-radius: 6.25rem;
     font-size: 0.75rem;
     color: var(--text-secondary);
   }
 
   .project-arrow {
     position: absolute;
-    top: 24px;
-    right: 24px;
+    top: 1.5rem;
+    right: 1.5rem;
     color: var(--accent-primary);
   }
 </style>

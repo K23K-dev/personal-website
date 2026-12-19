@@ -17,7 +17,7 @@ const { title, link, linkText = 'View all', subtitle } = Astro.props;
   {link && (
     <a href={link} class="section-link">
       {linkText}
-      <Icon name="lucide:arrow-right" size={16} />
+      <Icon name="lucide:arrow-right" size="1rem" />
     </a>
   )}
 </div>
@@ -26,8 +26,8 @@ const { title, link, linkText = 'View all', subtitle } = Astro.props;
   .section-header {
     display: flex;
     align-items: baseline;
-    gap: 16px;
-    margin-bottom: 48px;
+    gap: 1rem;
+    margin-bottom: 3rem;
     flex-wrap: wrap;
   }
 
@@ -44,7 +44,7 @@ const { title, link, linkText = 'View all', subtitle } = Astro.props;
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
     font-size: 0.875rem;
     color: var(--text-secondary);
   }
