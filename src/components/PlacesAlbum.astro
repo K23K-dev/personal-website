@@ -1,0 +1,300 @@
+---
+import { Icon } from 'astro-icon/components';
+import Postcard from './Postcard.astro';
+import { favoritePlaces, savedPlacesUrl } from '../data/places';
+---
+
+<section id="places" class="album container" aria-labelledby="places-title">
+  <header>
+    <h2 id="places-title">Places</h2>
+    <a href={savedPlacesUrl} target="_blank" rel="noopener">
+      All saved places
+      <Icon name="lucide:arrow-up-right" size={15} aria-hidden="true" />
+    </a>
+  </header>
+
+  <div class="photo" aria-live="polite" aria-atomic="true">
+    {favoritePlaces.map((place, index) => (
+      <Postcard place={place} index={index} />
+    ))}
+  </div>
+
+  <div class="choices" role="group" aria-label="Choose a destination">
+    {favoritePlaces.map((place, index) => (
+      <button
+        type="button"
+        aria-controls={`place-${index}`}
+        aria-label={`Show ${place.name}, ${place.location}`}
+        aria-pressed={index === 0}
+      >
+        <img
+          src={`${place.photo.src}?auto=format&w=240&q=80`}
+          alt=""
+        />
+        <span class="meta">
+          <b>{place.name}</b>
+          <span>{place.location}</span>
+        </span>
+        <span class="short">{place.shortName}</span>
+        <Icon name="lucide:arrow-left" size={19} aria-hidden="true" />
+      </button>
+    ))}
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#places button');
+  const postcards = document.querySelectorAll<HTMLElement>('#places figure');
+
+  function showPlace(index: number) {
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === index));
+      postcards[i].hidden = i !== index;
+    });
+  }
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => showPlace(index));
+  });
+</script>
+
+<style>
+  .album :global(:focus-visible) {
+    outline: 2px solid var(--rose);
+    outline-offset: 4px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  h2 {
+    font-size: 37px;
+    line-height: 1.1;
+  }
+
+  header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    color: var(--sub);
+    line-height: 1.2;
+    padding: 8px 0 5px;
+  }
+
+  header a svg,
+  header a:hover {
+    color: var(--rose);
+  }
+
+  .album {
+    --rose: #f9a0c9;
+    --sub: #bcaec2;
+    --line: #362b3a;
+    padding-block: 60px;
+    scroll-margin-top: 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 31%;
+    grid-template-rows: auto 1fr;
+    gap: 17px clamp(30px, 4vw, 52px);
+  }
+
+  .album header {
+    grid-column: 2;
+  }
+
+  .photo {
+    grid-row: 1 / 3;
+    grid-column: 1;
+    position: relative;
+    min-height: clamp(378px, 35vw, 440px);
+  }
+
+  .choices {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .choices button {
+    display: flex;
+    align-items: center;
+    gap: clamp(13px, 1.5vw, 20px);
+    font: inherit;
+    color: inherit;
+    appearance: none;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    cursor: pointer;
+    padding: 12px 0;
+  }
+
+  .choices button:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .choices img {
+    width: 26%;
+    aspect-ratio: 1.5;
+    object-fit: cover;
+    border-radius: 7px;
+    background: #241c2d;
+  }
+
+  .choices svg {
+    margin-left: auto;
+    visibility: hidden;
+    flex: none;
+  }
+
+  button[aria-pressed="true"] img {
+    outline: 1.5px solid var(--rose);
+    outline-offset: 3px;
+  }
+
+  button[aria-pressed="true"] svg {
+    visibility: visible;
+  }
+
+  .choices button[aria-pressed="true"],
+  .choices button:hover {
+    color: var(--rose);
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.35;
+  }
+
+  .meta b {
+    font-size: clamp(16px, 1.41vw, 19px);
+    font-weight: 500;
+  }
+
+  .meta span {
+    color: var(--sub);
+    font-size: 14px;
+  }
+
+  .short {
+    display: none;
+  }
+
+  @media (max-width: 1000px) {
+    .album {
+      grid-template-columns: minmax(0, 1fr) 33%;
+      column-gap: 26px;
+    }
+
+    .choices svg {
+      display: none;
+    }
+
+    .meta span {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 810px) {
+    h2 {
+      font-size: 33px;
+    }
+
+    .album {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .photo {
+      min-height: 0;
+      aspect-ratio: 1.65;
+    }
+
+    .choices {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .choices button,
+    .choices button:last-child {
+      flex-direction: column;
+      align-items: flex-start;
+      border: none;
+      gap: 10px;
+      padding: 0;
+    }
+
+    .choices img {
+      width: 100%;
+      aspect-ratio: 1.8;
+    }
+
+    .meta b {
+      font-size: 14px;
+    }
+
+    .meta span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 540px) {
+    h2 {
+      font-size: 30px;
+    }
+
+    header a {
+      font-size: 13px;
+      gap: 5px;
+    }
+
+    .photo {
+      aspect-ratio: 1.02;
+    }
+
+    .album {
+      padding-inline: 19px;
+      gap: 16px;
+    }
+
+    .choices {
+      gap: 11px;
+    }
+
+    .choices button {
+      gap: 7px;
+    }
+
+    .choices img {
+      aspect-ratio: 1.27;
+      border-radius: 5px;
+    }
+
+    .meta {
+      display: none;
+    }
+
+    .short {
+      display: block;
+      font-size: 12px;
+      line-height: 1.4;
+      align-self: center;
+    }
+  }
+
+  @media (max-width: 370px) {
+    .choices {
+      gap: 9px;
+    }
+  }
+</style>

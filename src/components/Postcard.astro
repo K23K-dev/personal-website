@@ -1,0 +1,176 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Place } from '../data/places';
+
+interface Props {
+  place: Place;
+  index: number;
+}
+
+const { place, index } = Astro.props;
+const { name, location, link, photo } = place;
+---
+
+<figure id={`place-${index}`} hidden={index !== 0}>
+  <img
+    src={`${photo.src}?auto=format&w=1600&q=84`}
+    alt={photo.alt}
+    fetchpriority={index === 0 ? 'high' : 'low'}
+  />
+  <figcaption>
+    <span class="location">
+      <Icon name="lucide:map-pin" size={15} aria-hidden="true" />
+      {location}
+    </span>
+    <h3>{name}</h3>
+    <a
+      class="map-link"
+      href={link}
+      aria-label={`Open ${name} in Google Maps`}
+      target="_blank"
+      rel="noopener"
+    >
+      Open in Maps
+      <Icon name="lucide:arrow-up-right" size={15} aria-hidden="true" />
+    </a>
+  </figcaption>
+  <a
+    class="credit"
+    href={photo.url}
+    aria-label={`Photo by ${photo.photographer} on Unsplash`}
+    target="_blank"
+    rel="noopener"
+  >
+    <Icon name="lucide:camera" size={14} aria-hidden="true" />
+    {photo.photographer}
+  </a>
+</figure>
+
+<style>
+  figure {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #211a27;
+    color: white;
+  }
+
+  img,
+  figure::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  figure::after {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(0deg, rgb(11 6 18 / 88%), rgb(11 6 18 / 39%) 26%, transparent 61%);
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px #ffffff1c;
+  }
+
+  figcaption {
+    position: absolute;
+    bottom: 7.3%;
+    left: 5%;
+    text-shadow: 0 1px 6px #10071a44;
+  }
+
+  .location,
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .location {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: clamp(49px, 5.7vw, 78px);
+    line-height: 1.07;
+    margin: 3px 0 13px;
+    letter-spacing: -1.8px;
+    font-style: italic;
+  }
+
+  .map-link {
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 30px;
+  }
+
+  .credit {
+    position: absolute;
+    bottom: 19px;
+    right: 23px;
+    font-size: 12px;
+    color: #f2edf3dc;
+    padding: 4px 0;
+  }
+
+  a:hover {
+    color: var(--rose);
+  }
+
+  @media (max-width: 1000px) {
+    .credit {
+      bottom: 14px;
+      right: 17px;
+      font-size: 11px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    figure {
+      border-radius: 12px;
+    }
+
+    figcaption {
+      bottom: 6%;
+      left: 6%;
+    }
+
+    h3 {
+      font-size: clamp(39px, 11.9vw, 56px);
+      margin: 1px 0 6px;
+      letter-spacing: -1px;
+    }
+
+    .location {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+    }
+
+    .map-link {
+      font-size: 13px;
+    }
+
+    .credit {
+      font-size: 10px;
+      gap: 4px;
+      bottom: calc(6% + 3px);
+      right: 5%;
+    }
+  }
+
+  @media (max-width: 370px) {
+    .credit svg {
+      display: none;
+    }
+
+    .credit {
+      right: 4%;
+    }
+  }
+</style>
