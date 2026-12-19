@@ -23,15 +23,15 @@ export const projects: Project[] = [
     link: "/projects#nano-moe",
   },
   {
-    id: "corecode",
-    title: "CoreCode",
+    id: "hone",
+    title: "Hone",
     shortDescription: "LeetCode-style platform for ML and web dev with sandboxed grading.",
     description:
       "LeetCode-style practice platform for ML and web development. Submissions run in sandboxed Docker workers behind a Go/gRPC service, with resource limits, timeouts, and a durable job queue.",
     tags: ["React", "TypeScript", "Go", "gRPC", "PostgreSQL", "Docker"],
-    github: "https://github.com/K23K-dev/corecode",
+    github: "https://github.com/K23K-dev/hone",
     year: "2026",
-    link: "/projects#corecode",
+    link: "/projects#hone",
   },
   {
     id: "eventscout",
